@@ -55,9 +55,7 @@ def parse_codepoint_alias(value: Any) -> dict[int, int]:
 
 
 def serialize_codepoint_alias(mapping: dict[int, int]) -> dict[str, str]:
-    return {
-        f"0x{alias:04X}": f"0x{source:04X}" for alias, source in sorted(mapping.items())
-    }
+    return {f"0x{alias:04X}": f"0x{source:04X}" for alias, source in sorted(mapping.items())}
 
 
 def default_feature_freeze() -> dict[str, str]:
@@ -281,9 +279,7 @@ class NerdFontBuildConfig:
     extra_args: list[str] = field(default_factory=list)
 
     def uses_font_patcher(self) -> bool:
-        return bool(
-            self.extra_args or self.use_font_patcher or self.glyphs != ["--complete"]
-        )
+        return bool(self.extra_args or self.use_font_patcher or self.glyphs != ["--complete"])
 
     def to_dict(self, *, include_enable: bool = True) -> dict[str, Any]:
         data = asdict(self)
@@ -401,7 +397,7 @@ class BuildMetricsConfig:
     codepoint_alias: dict[int, int] = field(default_factory=dict)
     vertical_metric: tuple[int, int] = (1020, -300)
     glyph_width: int = 600
-    glyph_width_cn_narrow: int = 1000
+    glyph_width_cn_narrow: int = 1100
     ttfautohint_param: dict[str, Any] = field(default_factory=dict)
     pool_size: int = 1 if not getenv("CODESPACE_NAME") else 4
     github_mirror: str = "github.com"
@@ -574,8 +570,7 @@ class ResolvedConfig:
         if self.cjk_output_format != "static":
             return False
         return any(
-            self.use_cjk_both
-            or not (self.nerd_font.enable and entry.common_options.with_nerd_font)
+            self.use_cjk_both or not (self.nerd_font.enable and entry.common_options.with_nerd_font)
             for entry in self.get_selected_cjk_entries()
         )
 
@@ -611,9 +606,7 @@ class ResolvedConfig:
 
         result.append(self.glyph_width)
         if is_cjk:
-            result.append(
-                self.glyph_width_cn_narrow if cjk_narrow else 2 * self.glyph_width
-            )
+            result.append(self.glyph_width_cn_narrow if cjk_narrow else 2 * self.glyph_width)
         return result
 
     def to_dict(self) -> dict[str, Any]:
@@ -630,9 +623,7 @@ class ResolvedConfig:
             "metrics": {
                 **asdict(self.metrics),
                 "vertical_metric": list(self.metrics.vertical_metric),
-                "codepoint_alias": serialize_codepoint_alias(
-                    self.metrics.codepoint_alias
-                ),
+                "codepoint_alias": serialize_codepoint_alias(self.metrics.codepoint_alias),
             },
         }
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from scripts.feature.apply import prepare_designspace_features
+from scripts.feature.tag_icons import add_custom_tag_icons
 from scripts.font_ops.fonttools import load_font
 from scripts.font_ops.glyphs import (
     FontmakeBranchJob,
@@ -200,6 +201,7 @@ def build_fontmake_source_job(job: FontmakeSourceJob) -> PreparedFontmakeSource:
         weight_mapping=job.weight_mapping,
         line_height=job.line_height,
     )
+    add_custom_tag_icons(prepared.designspace, prepared.source_path.parent)
     prepare_designspace_features(
         job.font_config,
         prepared.designspace,

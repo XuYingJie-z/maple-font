@@ -1,6 +1,13 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from scripts.feature import ast
 from scripts.feature.base.clazz import cls_comma, cls_space
 from scripts.utils.logging import logger
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 built_in_tag_text = [
     "trace",
@@ -23,6 +30,15 @@ built_in_tag_text = [
     "success",
     "tracing",
     "critical",
+]
+
+CUSTOM_TAGS = [
+    ("save", "tag_save_icon.bg", 0xF0193),  # nf-md-content_save
+    ("debug", "tag_debug_icon.bg", 0xF00E4),  # nf-md-bug
+    ("info", "tag_info_icon.bg", 0xF05A),  # nf-fa-circle_info
+    ("warn", "tag_warn_icon.bg", 0xEA6C),  # nf-cod-warning
+    ("data", "tag_data_icon.bg", 0xF1C0),  # nf-fa-database
+    ("figure", "tag_figure_icon.bg", 0xF03E),  # nf-fa-image
 ]
 
 
@@ -64,6 +80,39 @@ def tag_upper(text_list: list[str]):
     return result
 
 
+def _tag_context_ignores(glyphs: Sequence[str | ast.Clazz], cls_var: ast.Clazz) -> list[ast.Line]:
+    first, *rest = glyphs
+    return [
+        ast.ign(
+            ast.cls(
+                "(",
+                ".",
+                "..",
+                "...",
+                cls_comma,
+                ":",
+                "::",
+                "~",
+                ast.gly_seq(">-", "end"),
+                ast.gly_seq(">-", "end") + ".cv01",
+                "->",
+                ast.gly("->", ".cv01"),
+                "&",
+                ast.gly("&", ".cv01"),
+                "$",
+                ast.gly("$", ".cv01"),
+                "-",
+                ast.gly_seq("-", "end"),
+                cls_var,
+            ),
+            first,
+            rest,
+        ),
+        ast.ign(None, first, [*rest, ast.cls(";", ")", ".")]),
+        ast.ign([ast.cls(":", "::", ","), cls_space], first, rest),
+    ]
+
+
 def tag_any(text_list: list[str], cls_var: ast.Clazz):
     """
     Generate substitution rules for tags based on a list of text strings.
@@ -97,31 +146,7 @@ def tag_any(text_list: list[str], cls_var: ast.Clazz):
                 target=f"tag_{text}.liga",
                 lookup_name=f"tag_{text}_alt",
                 desc=f"{text}))",
-                extra_rules=[
-                    ast.ign([ast.cls(":", "::", ","), cls_space], glyphs[0], glyphs[1:])
-                ],
-                ign_prefix=ast.cls(
-                    "(",
-                    ".",
-                    "..",
-                    "...",
-                    cls_comma,
-                    ":",
-                    "::",
-                    "~",
-                    ast.gly_seq(">-", "end"),
-                    ast.gly_seq(">-", "end") + ".cv01",
-                    "->",
-                    ast.gly("->", ".cv01"),
-                    "&",
-                    ast.gly("&", ".cv01"),
-                    "$",
-                    ast.gly("$", ".cv01"),
-                    "-",
-                    ast.gly_seq("-", "end"),
-                    cls_var,
-                ),
-                ign_suffix=ast.cls(";", ")", "."),
+                extra_rules=_tag_context_ignores(glyphs, cls_var),
             )
         )
 
@@ -138,28 +163,16 @@ __map = {
 }
 
 
-def _validate_custom_tag(source: str, target: str) -> None:
-    if len(target) != len(source):
-        raise ValueError(
-            f"length of `content` ({len(source)}) must be equal to length of "
-            f"`target` ({len(target)})."
-        )
+def _validate_custom_tag(source: str, target: str, icon_count: int) -> None:
+    if len(target) + icon_count != len(source):
+        raise ValueError(f"Custom tag {source!r} must have one output glyph per input character.")
     if not target or target[-1] not in __map:
         raise ValueError(
-            f"Last letter of `target` must in {list(__map.keys())}, "
-            f"current is '{target[-1:]}'"
+            f"Last letter of `target` must in {list(__map.keys())}, current is '{target[-1:]}'"
         )
 
 
-def _custom_tag_source(source: str) -> list[str | ast.Clazz]:
-    return [
-        f"@{glyph.upper()}" if glyph.isalpha() else ast.gly(glyph) for glyph in source
-    ]
-
-
-def _custom_tag_target(
-    target: str, bg_cls_dict: dict[str, ast.Clazz]
-) -> list[str | ast.Clazz]:
+def _custom_tag_target(target: str, bg_cls_dict: dict[str, ast.Clazz]) -> list[str | ast.Clazz]:
     target_list: list[str | ast.Clazz] = []
     for target_glyph in target:
         if target_glyph in __map:
@@ -175,9 +188,7 @@ def _custom_tag_target(
     return target_list
 
 
-def _custom_tag_rules(
-    source_list: list[str | ast.Clazz], target_list: list[str | ast.Clazz]
-) -> list[ast.Line]:
+def _custom_tag_rules(source_list: list[str], target_list: list[str | ast.Clazz]) -> list[ast.Line]:
     substitutions: list[ast.Line] = []
     for index in range(len(source_list), 0, -1):
         replacement = target_list[index - 1]
@@ -195,46 +206,50 @@ def _custom_tag_rules(
 
 
 def tag_custom(
-    content_list: list[tuple[str, str]],
+    content_list: list[tuple[str, str] | tuple[str, str, str]],
     bg_cls_dict: dict[str, ast.Clazz],
+    *,
+    cls_var: ast.Clazz | None = None,
 ):
     """
     Generate custom tag lookup.
     Args:
-        content_list (list[tuple[str, str]]): A list of tuples containing:
-            - source: Original string sequence to match
-            - target: Target pattern to replace with. Must follow these rules:
-                - End with one of ["<", ">", "(", ")", "[", "]"]
-                - Middle characters must be ASCII letters
+        content_list: A list of tuples containing:
+            - source: Case-sensitive string sequence to match
+            - target: ASCII letters and shape delimiters, ending in a delimiter
+            - optional icon glyph: One extra cell that also draws the rounded opening cap
 
         bg_cls_dict (dict[str, ast.Clazz]): Dictionary mapping uppercase letters to background
             class definitions
+        cls_var: If supplied, apply context exclusions to bracket-suffixed triggers.
     Returns:
-        ast.Lookup: A Lookup object containing the substitution rules, named with pattern
-            "custom_tag_{target middle chars}".
+        A list of lookups containing the custom substitutions.
     Example:
-        >>> tag_custom("_TODO_", "(TODO)")
+        >>> tag_custom([("_TODO_", "(TODO)")], bg_cls_dict)
     """
     result = []
-    for source, target in content_list:
-        _validate_custom_tag(source, target)
-        source_list = _custom_tag_source(source)
+    for source, target, *icon_glyphs in content_list:
+        source_list = [ast.gly(glyph) for glyph in source]
+        lookup_name = f"custom_tag_{'_'.join(source_list)}"
+        exclusions = []
+        if cls_var is not None and source.endswith("]]"):
+            first, *rest = source_list
+            exclusions = [
+                *_tag_context_ignores(source_list, cls_var),
+                ast.ign("[", first, rest),
+                ast.ign(["[", cls_space], first, rest),
+                ast.ign(None, first, [*rest, "]"]),
+            ]
+
+        _validate_custom_tag(source, target, len(icon_glyphs))
         target_list = _custom_tag_target(target, bg_cls_dict)
-
-        desc = []
-        for item in source_list:
-            if isinstance(item, str):
-                desc.append(item.replace("@", ""))
-            elif isinstance(item, ast.Clazz):
-                desc.append(f"_{item.name}_")
-
-        lookup_name = f"custom_tag_{'_'.join(desc)}"
-
+        if icon_glyphs:
+            target_list[:1] = [ast.SPC, *icon_glyphs]
         result.append(
             ast.Lookup(
                 name=lookup_name,
                 desc=source,
-                content=_custom_tag_rules(source_list, target_list),
+                content=exclusions + _custom_tag_rules(source_list, target_list),
             )
         )
 
@@ -282,21 +297,16 @@ def get_lookup(cls_var: ast.Clazz):
         if len(gly_list) > 1:
             bg_cls_dict[first] = ast.Clazz(f"Bg{first.capitalize()}", gly_list)
 
+    custom_tags: list[tuple[str, str] | tuple[str, str, str]] = []
+    for text, icon_glyph, _ in CUSTOM_TAGS:
+        label = f"({text.upper()})"
+        custom_tags.extend(((f"{text}]]]", label, icon_glyph), (f"{text}]]", label)))
+
     return [
         ast.cls_states(*bg_cls_dict.values()),
         tag_upper(built_in_tag_text),
         tag_any(["todo", "fixme"], cls_var),
-        # =========================================================
-        #                       Custom tags
-        # ---------------------------------------------------------
-        tag_custom(
-            [
-                # ("_bug_", "[bug]"),  # type `_bug_`, get `bug` tag in square style
-                # ("_noqa_", "(noqa)"),  # type `_noqa_`, get `noqa` tag in rounded style
-                # (":test:", "<test>"),  # type `:test:`, get `test` tag in sharp style
-            ],
-            bg_cls_dict,
-        ),
+        tag_custom(custom_tags, bg_cls_dict, cls_var=cls_var),
         # =========================================================
         #                Mark annotation in Xcode
         #             example: `// TODO: code review`

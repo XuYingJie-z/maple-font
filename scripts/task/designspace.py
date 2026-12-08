@@ -19,6 +19,7 @@ from glyphsLib import load, to_designspace
 from ufo2ft.constants import FEATURE_WRITERS_KEY
 
 from scripts.feature.compiler import generate_fea_string
+from scripts.feature.tag_icons import add_custom_tag_icons
 from scripts.utils.files import write_json
 from scripts.utils.logging import TaskName, log_task, logger
 
@@ -598,15 +599,13 @@ def generate_designspaces(source_dir: Path, output_dir: Path) -> list[Path]:
             is_italic=style == "italic",
             is_cn=False,
         )
-        prepared_list.append(
-            prepare_static_source(
-                convert_glyphs_source(
-                    glyphs_path,
-                    style,
-                    feature_source=feature_source,
-                )
-            )
+        converted = convert_glyphs_source(
+            glyphs_path,
+            style,
+            feature_source=feature_source,
         )
+        add_custom_tag_icons(converted.designspace)
+        prepared_list.append(prepare_static_source(converted))
     prepared_sources = tuple(prepared_list)
     validate_source_reports(prepared_sources)
     with tempfile.TemporaryDirectory(prefix=".designspace-", dir=output_dir) as tmp:

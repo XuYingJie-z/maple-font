@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from fontTools.designspaceLib import DesignSpaceDocument
 
+from scripts.font_ops.nerd_font import NerdFontVariant
 from scripts.utils.hashing import hash_files
 
 if TYPE_CHECKING:
@@ -135,6 +136,12 @@ def _feature_fingerprint(source_dir: Path) -> str:
         path.relative_to(root).as_posix(): path
         for path in (root / "features").glob("*.fea")
     }
+    icon_base = NerdFontVariant("Mono").base_path(root)
+    if icon_base.is_file():
+        feature_source = Path(__file__).resolve().parents[1] / "feature"
+        files[icon_base.name] = icon_base.resolve()
+        files["tag.py"] = feature_source / "calt" / "tag.py"
+        files["tag_icons.py"] = feature_source / "tag_icons.py"
     return hash_files(files)
 
 

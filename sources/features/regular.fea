@@ -1856,6 +1856,210 @@ feature calt {
     sub @F' @I @X @M @E parenright parenright by SPC;
   } tag_fixme_alt;
 
+  # save]]]
+  lookup custom_tag_s_a_v_e_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] s' a v e bracketright bracketright bracketright;
+    ignore sub s' a v e bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space s' a v e bracketright bracketright bracketright;
+    ignore sub bracketleft s' a v e bracketright bracketright bracketright;
+    ignore sub bracketleft @Space s' a v e bracketright bracketright bracketright;
+    ignore sub s' a v e bracketright bracketright bracketright bracketright;
+    sub SPC tag_save_icon.bg S.bg A.bg V.bg E.bg bracketright' by circle_end.bg;
+    sub SPC tag_save_icon.bg S.bg A.bg V.bg bracketright' bracketright by E.bg;
+    sub SPC tag_save_icon.bg S.bg A.bg bracketright' bracketright bracketright by V.bg;
+    sub SPC tag_save_icon.bg S.bg e' bracketright bracketright bracketright by A.bg;
+    sub SPC tag_save_icon.bg v' e bracketright bracketright bracketright by S.bg;
+    sub SPC a' v e bracketright bracketright bracketright by tag_save_icon.bg;
+    sub s' a v e bracketright bracketright bracketright by SPC;
+  } custom_tag_s_a_v_e_bracketright_bracketright_bracketright;
+
+  # save]]
+  lookup custom_tag_s_a_v_e_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] s' a v e bracketright bracketright;
+    ignore sub s' a v e bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space s' a v e bracketright bracketright;
+    ignore sub bracketleft s' a v e bracketright bracketright;
+    ignore sub bracketleft @Space s' a v e bracketright bracketright;
+    ignore sub s' a v e bracketright bracketright bracketright;
+    sub circle_start.bg S.bg A.bg V.bg E.bg bracketright' by circle_end.bg;
+    sub circle_start.bg S.bg A.bg V.bg bracketright' bracketright by E.bg;
+    sub circle_start.bg S.bg A.bg e' bracketright bracketright by V.bg;
+    sub circle_start.bg S.bg v' e bracketright bracketright by A.bg;
+    sub circle_start.bg a' v e bracketright bracketright by S.bg;
+    sub s' a v e bracketright bracketright by circle_start.bg;
+  } custom_tag_s_a_v_e_bracketright_bracketright;
+
+  # debug]]]
+  lookup custom_tag_d_e_b_u_g_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] d' e b u g bracketright bracketright bracketright;
+    ignore sub d' e b u g bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space d' e b u g bracketright bracketright bracketright;
+    ignore sub bracketleft d' e b u g bracketright bracketright bracketright;
+    ignore sub bracketleft @Space d' e b u g bracketright bracketright bracketright;
+    ignore sub d' e b u g bracketright bracketright bracketright bracketright;
+    sub SPC tag_debug_icon.bg D.bg E.bg B.bg U.bg G.bg bracketright' by circle_end.bg;
+    sub SPC tag_debug_icon.bg D.bg E.bg B.bg U.bg bracketright' bracketright by G.bg;
+    sub SPC tag_debug_icon.bg D.bg E.bg B.bg bracketright' bracketright bracketright by U.bg;
+    sub SPC tag_debug_icon.bg D.bg E.bg g' bracketright bracketright bracketright by B.bg;
+    sub SPC tag_debug_icon.bg D.bg u' g bracketright bracketright bracketright by E.bg;
+    sub SPC tag_debug_icon.bg b' u g bracketright bracketright bracketright by D.bg;
+    sub SPC e' b u g bracketright bracketright bracketright by tag_debug_icon.bg;
+    sub d' e b u g bracketright bracketright bracketright by SPC;
+  } custom_tag_d_e_b_u_g_bracketright_bracketright_bracketright;
+
+  # debug]]
+  lookup custom_tag_d_e_b_u_g_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] d' e b u g bracketright bracketright;
+    ignore sub d' e b u g bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space d' e b u g bracketright bracketright;
+    ignore sub bracketleft d' e b u g bracketright bracketright;
+    ignore sub bracketleft @Space d' e b u g bracketright bracketright;
+    ignore sub d' e b u g bracketright bracketright bracketright;
+    sub circle_start.bg D.bg E.bg B.bg U.bg G.bg bracketright' by circle_end.bg;
+    sub circle_start.bg D.bg E.bg B.bg U.bg bracketright' bracketright by G.bg;
+    sub circle_start.bg D.bg E.bg B.bg g' bracketright bracketright by U.bg;
+    sub circle_start.bg D.bg E.bg u' g bracketright bracketright by B.bg;
+    sub circle_start.bg D.bg b' u g bracketright bracketright by E.bg;
+    sub circle_start.bg e' b u g bracketright bracketright by D.bg;
+    sub d' e b u g bracketright bracketright by circle_start.bg;
+  } custom_tag_d_e_b_u_g_bracketright_bracketright;
+
+  # info]]]
+  lookup custom_tag_i_n_f_o_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] i' n f o bracketright bracketright bracketright;
+    ignore sub i' n f o bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space i' n f o bracketright bracketright bracketright;
+    ignore sub bracketleft i' n f o bracketright bracketright bracketright;
+    ignore sub bracketleft @Space i' n f o bracketright bracketright bracketright;
+    ignore sub i' n f o bracketright bracketright bracketright bracketright;
+    sub SPC tag_info_icon.bg I.bg N.bg F.bg O.bg bracketright' by circle_end.bg;
+    sub SPC tag_info_icon.bg I.bg N.bg F.bg bracketright' bracketright by O.bg;
+    sub SPC tag_info_icon.bg I.bg N.bg bracketright' bracketright bracketright by F.bg;
+    sub SPC tag_info_icon.bg I.bg o' bracketright bracketright bracketright by N.bg;
+    sub SPC tag_info_icon.bg f' o bracketright bracketright bracketright by I.bg;
+    sub SPC n' f o bracketright bracketright bracketright by tag_info_icon.bg;
+    sub i' n f o bracketright bracketright bracketright by SPC;
+  } custom_tag_i_n_f_o_bracketright_bracketright_bracketright;
+
+  # info]]
+  lookup custom_tag_i_n_f_o_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] i' n f o bracketright bracketright;
+    ignore sub i' n f o bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space i' n f o bracketright bracketright;
+    ignore sub bracketleft i' n f o bracketright bracketright;
+    ignore sub bracketleft @Space i' n f o bracketright bracketright;
+    ignore sub i' n f o bracketright bracketright bracketright;
+    sub circle_start.bg I.bg N.bg F.bg O.bg bracketright' by circle_end.bg;
+    sub circle_start.bg I.bg N.bg F.bg bracketright' bracketright by O.bg;
+    sub circle_start.bg I.bg N.bg o' bracketright bracketright by F.bg;
+    sub circle_start.bg I.bg f' o bracketright bracketright by N.bg;
+    sub circle_start.bg n' f o bracketright bracketright by I.bg;
+    sub i' n f o bracketright bracketright by circle_start.bg;
+  } custom_tag_i_n_f_o_bracketright_bracketright;
+
+  # warn]]]
+  lookup custom_tag_w_a_r_n_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] w' a r n bracketright bracketright bracketright;
+    ignore sub w' a r n bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space w' a r n bracketright bracketright bracketright;
+    ignore sub bracketleft w' a r n bracketright bracketright bracketright;
+    ignore sub bracketleft @Space w' a r n bracketright bracketright bracketright;
+    ignore sub w' a r n bracketright bracketright bracketright bracketright;
+    sub SPC tag_warn_icon.bg W.bg A.bg R.bg N.bg bracketright' by circle_end.bg;
+    sub SPC tag_warn_icon.bg W.bg A.bg R.bg bracketright' bracketright by N.bg;
+    sub SPC tag_warn_icon.bg W.bg A.bg bracketright' bracketright bracketright by R.bg;
+    sub SPC tag_warn_icon.bg W.bg n' bracketright bracketright bracketright by A.bg;
+    sub SPC tag_warn_icon.bg r' n bracketright bracketright bracketright by W.bg;
+    sub SPC a' r n bracketright bracketright bracketright by tag_warn_icon.bg;
+    sub w' a r n bracketright bracketright bracketright by SPC;
+  } custom_tag_w_a_r_n_bracketright_bracketright_bracketright;
+
+  # warn]]
+  lookup custom_tag_w_a_r_n_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] w' a r n bracketright bracketright;
+    ignore sub w' a r n bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space w' a r n bracketright bracketright;
+    ignore sub bracketleft w' a r n bracketright bracketright;
+    ignore sub bracketleft @Space w' a r n bracketright bracketright;
+    ignore sub w' a r n bracketright bracketright bracketright;
+    sub circle_start.bg W.bg A.bg R.bg N.bg bracketright' by circle_end.bg;
+    sub circle_start.bg W.bg A.bg R.bg bracketright' bracketright by N.bg;
+    sub circle_start.bg W.bg A.bg n' bracketright bracketright by R.bg;
+    sub circle_start.bg W.bg r' n bracketright bracketright by A.bg;
+    sub circle_start.bg a' r n bracketright bracketright by W.bg;
+    sub w' a r n bracketright bracketright by circle_start.bg;
+  } custom_tag_w_a_r_n_bracketright_bracketright;
+
+  # data]]]
+  lookup custom_tag_d_a_t_a_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] d' a t a bracketright bracketright bracketright;
+    ignore sub d' a t a bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space d' a t a bracketright bracketright bracketright;
+    ignore sub bracketleft d' a t a bracketright bracketright bracketright;
+    ignore sub bracketleft @Space d' a t a bracketright bracketright bracketright;
+    ignore sub d' a t a bracketright bracketright bracketright bracketright;
+    sub SPC tag_data_icon.bg D.bg A.bg T.bg A.bg bracketright' by circle_end.bg;
+    sub SPC tag_data_icon.bg D.bg A.bg T.bg bracketright' bracketright by A.bg;
+    sub SPC tag_data_icon.bg D.bg A.bg bracketright' bracketright bracketright by T.bg;
+    sub SPC tag_data_icon.bg D.bg a' bracketright bracketright bracketright by A.bg;
+    sub SPC tag_data_icon.bg t' a bracketright bracketright bracketright by D.bg;
+    sub SPC a' t a bracketright bracketright bracketright by tag_data_icon.bg;
+    sub d' a t a bracketright bracketright bracketright by SPC;
+  } custom_tag_d_a_t_a_bracketright_bracketright_bracketright;
+
+  # data]]
+  lookup custom_tag_d_a_t_a_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] d' a t a bracketright bracketright;
+    ignore sub d' a t a bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space d' a t a bracketright bracketright;
+    ignore sub bracketleft d' a t a bracketright bracketright;
+    ignore sub bracketleft @Space d' a t a bracketright bracketright;
+    ignore sub d' a t a bracketright bracketright bracketright;
+    sub circle_start.bg D.bg A.bg T.bg A.bg bracketright' by circle_end.bg;
+    sub circle_start.bg D.bg A.bg T.bg bracketright' bracketright by A.bg;
+    sub circle_start.bg D.bg A.bg a' bracketright bracketright by T.bg;
+    sub circle_start.bg D.bg t' a bracketright bracketright by A.bg;
+    sub circle_start.bg a' t a bracketright bracketright by D.bg;
+    sub d' a t a bracketright bracketright by circle_start.bg;
+  } custom_tag_d_a_t_a_bracketright_bracketright;
+
+  # figure]]]
+  lookup custom_tag_f_i_g_u_r_e_bracketright_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] f' i g u r e bracketright bracketright bracketright;
+    ignore sub f' i g u r e bracketright bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space f' i g u r e bracketright bracketright bracketright;
+    ignore sub bracketleft f' i g u r e bracketright bracketright bracketright;
+    ignore sub bracketleft @Space f' i g u r e bracketright bracketright bracketright;
+    ignore sub f' i g u r e bracketright bracketright bracketright bracketright;
+    sub SPC tag_figure_icon.bg F.bg I.bg G.bg U.bg R.bg E.bg bracketright' by circle_end.bg;
+    sub SPC tag_figure_icon.bg F.bg I.bg G.bg U.bg R.bg bracketright' bracketright by E.bg;
+    sub SPC tag_figure_icon.bg F.bg I.bg G.bg U.bg bracketright' bracketright bracketright by R.bg;
+    sub SPC tag_figure_icon.bg F.bg I.bg G.bg e' bracketright bracketright bracketright by U.bg;
+    sub SPC tag_figure_icon.bg F.bg I.bg r' e bracketright bracketright bracketright by G.bg;
+    sub SPC tag_figure_icon.bg F.bg u' r e bracketright bracketright bracketright by I.bg;
+    sub SPC tag_figure_icon.bg g' u r e bracketright bracketright bracketright by F.bg;
+    sub SPC i' g u r e bracketright bracketright bracketright by tag_figure_icon.bg;
+    sub f' i g u r e bracketright bracketright bracketright by SPC;
+  } custom_tag_f_i_g_u_r_e_bracketright_bracketright_bracketright;
+
+  # figure]]
+  lookup custom_tag_f_i_g_u_r_e_bracketright_bracketright {
+    ignore sub [parenleft period period_period.liga period_period_period.liga @Comma colon colon_colon.liga asciitilde greater_hyphen.end.seq greater_hyphen.end.seq.cv01 hyphen_greater.liga hyphen_greater.liga.cv01 ampersand ampersand.cv01 dollar dollar.cv01 hyphen hyphen.end.seq @Var] f' i g u r e bracketright bracketright;
+    ignore sub f' i g u r e bracketright bracketright [semicolon parenright period];
+    ignore sub [colon colon_colon.liga comma] @Space f' i g u r e bracketright bracketright;
+    ignore sub bracketleft f' i g u r e bracketright bracketright;
+    ignore sub bracketleft @Space f' i g u r e bracketright bracketright;
+    ignore sub f' i g u r e bracketright bracketright bracketright;
+    sub circle_start.bg F.bg I.bg G.bg U.bg R.bg E.bg bracketright' by circle_end.bg;
+    sub circle_start.bg F.bg I.bg G.bg U.bg R.bg bracketright' bracketright by E.bg;
+    sub circle_start.bg F.bg I.bg G.bg U.bg e' bracketright bracketright by R.bg;
+    sub circle_start.bg F.bg I.bg G.bg r' e bracketright bracketright by U.bg;
+    sub circle_start.bg F.bg I.bg u' r e bracketright bracketright by G.bg;
+    sub circle_start.bg F.bg g' u r e bracketright bracketright by I.bg;
+    sub circle_start.bg i' g u r e bracketright bracketright by F.bg;
+    sub f' i g u r e bracketright bracketright by circle_start.bg;
+  } custom_tag_f_i_g_u_r_e_bracketright_bracketright;
+
 } calt;
 
 feature cv01 {
